@@ -26,19 +26,41 @@ label{display:block;font-size:12px;font-weight:800;letter-spacing:.3px;text-tran
 .cal-day.selected{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;border-color:var(--blue)}
 .cal-day .dot{position:absolute;top:6px;right:8px;width:9px;height:9px;border-radius:50%;background:#067647}
 .cal-day .dot.partial{background:#e8a91c}.cal-day.empty{background:transparent;border-color:transparent;cursor:default}
-/* Cards das turmas */
-.series-title{margin:22px 0 10px;font-size:18px;font-weight:800;display:flex;align-items:center;gap:8px}
-.series-title::before{content:"";width:8px;height:22px;border-radius:99px;background:linear-gradient(180deg,var(--gold),#f2c94c)}
-.turmas{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
-.turma-card{border:1.5px solid #e2e9f4;border-radius:18px;padding:16px;text-align:center;cursor:pointer;background:#fff;box-shadow:var(--shadow);transition:.15s}
+/* Menus expansíveis e cards das turmas */
+.grupo-anos{margin:14px 0;border:1px solid #dce5f2;border-radius:18px;background:#fff;box-shadow:var(--shadow);overflow:hidden}
+.grupo-anos>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 20px;background:linear-gradient(110deg,#f7faff,#edf4ff);font-size:17px;font-weight:850;color:#173d75;user-select:none}
+.grupo-anos>summary::-webkit-details-marker{display:none}
+.grupo-anos>summary::after{content:"＋";width:30px;height:30px;flex:0 0 30px;border-radius:50%;display:grid;place-items:center;background:#dce9fb;color:#1a4fa0;font-size:20px;line-height:1}
+.grupo-anos[open]>summary::after{content:"−"}
+.grupo-anos>summary:hover{background:#eaf1fd}
+.grupo-conteudo{padding:2px 18px 18px}
+.series-title{margin:18px 0 10px;font-size:16px;font-weight:800;display:flex;align-items:center;gap:8px}
+.series-title::before{content:"";width:7px;height:19px;border-radius:99px;background:linear-gradient(180deg,var(--gold),#f2c94c)}
+.turmas{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;align-items:stretch;width:100%}
+.eja-turmas{grid-template-columns:repeat(4,minmax(0,1fr))}
+.turma-card{min-width:0;min-height:146px;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:1.5px solid #e2e9f4;border-radius:18px;padding:16px 10px;text-align:center;cursor:pointer;background:#fff;box-shadow:var(--shadow);transition:transform .15s,border-color .15s,background .15s}
 .turma-card:hover{transform:translateY(-2px);border-color:var(--blue2)}
-.turma-card .big{font-size:28px;font-weight:800}.turma-card .small{font-size:12px;color:var(--muted);margin-top:4px}
-.turma-card .mini{font-size:12px;font-weight:700;margin-top:8px}.turma-card.active{border-color:var(--blue);background:#eaf1fd;box-shadow:0 0 0 3px rgba(47,111,208,.18)}
+.turma-card .big{font-size:clamp(19px,2vw,27px);line-height:1.2;font-weight:800;overflow-wrap:anywhere}.turma-card .small{font-size:12px;line-height:1.35;color:var(--muted);margin:0;min-height:30px;display:flex;align-items:center;justify-content:center}
+.turma-card .mini{font-size:12px;line-height:1.3;font-weight:700;margin:0;min-height:16px}.turma-card.active{border-color:var(--blue);background:#eaf1fd;box-shadow:0 0 0 3px rgba(47,111,208,.18)}
 /* Lista de chamada */
 .chamada-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .chamada-head h2{margin:0}.resumo{display:flex;gap:10px;flex-wrap:wrap}
 .pill{border-radius:999px;padding:8px 14px;font-weight:800;font-size:13px}.pill.g{background:#e6f6ec;color:#067647}.pill.r{background:#fdecea;color:#b42318}.pill.b{background:#eaf1fd;color:#1a4fa0}
 .aluno{display:flex;align-items:center;gap:12px;padding:12px 10px;border-bottom:1px solid #edf1f8;flex-wrap:wrap}
+/* Solicitações para Coordenação/Direção */
+.solicitacoes{margin-top:22px;border:1px solid #dce5f2;border-radius:16px;background:#f8fbff;padding:18px}
+.solicitacoes-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.solicitacoes-head h3{margin:0;color:#173d75;font-size:18px}
+.solicitacoes-form{display:grid;grid-template-columns:minmax(180px,1fr) minmax(180px,1fr);gap:12px;margin-top:14px}
+.solicitacoes-form .campo-largo{grid-column:1/-1}
+.solicitacoes-form label{margin-bottom:6px}
+.solicitacoes-acoes{display:flex;align-items:center;gap:10px;flex-wrap:wrap;grid-column:1/-1}
+.solicitacoes-lista{display:grid;gap:9px;margin-top:14px}
+.solicitacao-item{background:#fff;border:1px solid #e2e9f4;border-radius:12px;padding:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.solicitacao-item p{margin:5px 0 0;color:#475569;white-space:pre-wrap;overflow-wrap:anywhere}
+.solicitacao-meta{font-size:12px;color:#64748b;margin-top:5px}
+.solicitacao-vazia{font-size:13px;color:#64748b;padding:12px 0}
+@media(max-width:600px){.solicitacoes{padding:13px}.solicitacoes-form{grid-template-columns:1fr}.solicitacoes-form .campo-largo,.solicitacoes-acoes{grid-column:1}.solicitacao-item{flex-direction:column}}
 .aluno:hover{background:#f3f7ff}.aluno .num{width:30px;height:30px;border-radius:50%;background:#eaf1fd;color:#1a4fa0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex:0 0 30px}
 .aluno .nome{font-weight:700;flex:1;min-width:180px}
 .bolinhas{display:flex;gap:16px;align-items:center}
@@ -55,7 +77,29 @@ label{display:block;font-size:12px;font-weight:800;letter-spacing:.3px;text-tran
 .credits-card .label{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#ffd97a;margin-bottom:5px}
 .credits-card .names{font-size:14px;font-weight:700}.credits-card .names span{color:#ffd97a}.credits-card .school-small{font-size:12px;color:#dbe7ff;margin-top:4px}
 .hidden{display:none}
-@media(max-width:700px){.turmas{grid-template-columns:repeat(3,1fr)}.cal-grid{gap:5px}.cal-day{padding:9px 2px;font-size:13px}.topbar .badge{margin-left:0}.wrap{padding:12px}.credits-card{width:100%}}
+@media(max-width:1050px){.turmas{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:700px){.grupo-anos>summary{padding:15px 14px;font-size:16px}.grupo-conteudo{padding:2px 12px 14px}.turmas{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.eja-turmas{grid-template-columns:repeat(2,minmax(0,1fr))}.turma-card{min-height:132px;padding:13px 8px}.cal-grid{gap:5px}.cal-day{padding:9px 2px;font-size:13px}.topbar .badge{margin-left:0}.wrap{padding:12px}.credits-card{width:100%}}
+@media(max-width:460px){.turmas{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.turma-card{min-height:126px;padding:12px 7px}.turma-card .big{font-size:20px}.series-title{font-size:16px}}
+@media(max-width:340px){.turmas{grid-template-columns:1fr}}
+
+/* Painel e relatórios de solicitações */
+.painel-solicitacoes{background:#fff;border:1px solid #dce5f2;border-radius:18px;padding:20px;margin:18px 0;box-shadow:var(--shadow)}
+.painel-solicitacoes h2{margin:0;color:#173d75}.sol-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:15px 0}
+.sol-kpi{background:#f3f7fd;border:1px solid #e2e9f4;border-radius:14px;padding:14px}.sol-kpi strong{display:block;font-size:25px;color:#173d75}.sol-kpi span{font-size:12px;color:var(--muted);font-weight:700}
+.sol-filtros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}.sol-filtros label{margin:0}.sol-relatorio-lista{display:grid;gap:10px;margin-top:14px}
+.sol-relatorio-item{border:1px solid #e2e9f4;border-radius:12px;padding:13px;background:#fbfdff;break-inside:avoid}.sol-relatorio-item h4{margin:0 0 6px;color:#173d75}.sol-relatorio-item p{margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere}.sol-relatorio-meta{font-size:12px;color:#64748b}
+.sol-status{max-width:210px;padding:7px 9px;font-size:13px}.sol-encaminhamento{margin-top:8px;font-size:13px}.sol-acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+@media(max-width:760px){.sol-filtros{grid-template-columns:repeat(2,minmax(0,1fr))}.sol-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:480px){.painel-solicitacoes{padding:13px}.sol-filtros{grid-template-columns:1fr}.sol-kpis{gap:7px}.sol-kpi{padding:10px}.sol-kpi strong{font-size:21px}.sol-kpi span{font-size:10px}}
+@media print{
+  body.print-solicitacoes{background:#fff!important}
+  body.print-solicitacoes .topbar,body.print-solicitacoes .wrap>*:not(#painelSolicitacoes){display:none!important}
+  body.print-solicitacoes #painelSolicitacoes{display:block!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important}
+  body.print-solicitacoes #painelSolicitacoes .no-print{display:none!important}
+  body.print-solicitacoes .sol-relatorio-item{break-inside:avoid}
+  body.print-solicitacoes .painel-solicitacoes{border:0!important;box-shadow:none!important;padding:0!important}
+}
+
 @media print{body{background:#fff}.topbar,.no-print,.footer-credits{display:none!important}.wrap{max-width:none;padding:0}.card{box-shadow:none;border:0}}
 </style></head><body>
 <header class="topbar"><div class="topbar-inner"><div class="crest">📋</div><div><p class="school">Escola Estadual Prof. Neydy de Campos Melges</p><h1>Chamada — Controle de Presença</h1><p class="sub">Escolha o dia no calendário, abra a turma e marque as bolinhas.</p></div><div class="badge"><span class="gold">✦ ANO LETIVO 2026</span><span>COORDENAÇÃO</span></div></div></header>
@@ -93,7 +137,33 @@ label{display:block;font-size:12px;font-weight:800;letter-spacing:.3px;text-tran
 <div id="listaAlunos" style="margin-top:12px"></div>
 <div class="toolbar no-print"><button class="btn green" onclick="salvar()">💾 Salvar chamada</button><span id="avisoSalvo" style="display:none;background:#e6f6ec;color:#067647;font-weight:800;padding:10px 16px;border-radius:999px;font-size:13px">✅ Salvo! Já apareceu no formulário abaixo.</span><button class="btn" onclick="marcarTodos('P')">✅ Todos presentes</button><button class="btn gray" onclick="document.getElementById('editBox').classList.toggle('hidden')">✏️ Editar lista de alunos</button><button class="btn gray" onclick="exportar()">📥 Exportar Excel</button><button class="btn gray" onclick="window.print()">🖨️ Imprimir</button></div>
 <div id="editBox" class="hidden" style="margin-top:14px"><label>Editar lista — um nome por linha (turma <span id="editTurma"></span>)</label><textarea id="editLista" rows="8"></textarea><div class="toolbar"><button class="btn green" onclick="salvarLista()">Salvar lista</button><button class="btn gray" onclick="document.getElementById('editBox').classList.add('hidden')">Fechar</button></div></div>
+<div class="solicitacoes" id="solicitacoesBox">
+  <div class="solicitacoes-head"><h3>📨 Solicitações para a Coordenação ou Direção?</h3><span class="pill b">Registro reservado à equipe escolar</span></div>
+  <p style="margin:0;color:var(--muted);font-size:13px">Pergunte aos alunos durante a chamada. Registre aqui o pedido para que a equipe possa dar retorno depois, sem interromper a aula.</p>
+  <div class="solicitacoes-form">
+    <div><label for="solAluno">Aluno</label><select id="solAluno"><option value="">Selecione o aluno</option></select></div>
+    <div><label for="solDestino">Para quem?</label><select id="solDestino"><option value="Coordenação">Coordenação</option><option value="Direção">Direção</option><option value="Coordenação e Direção">Coordenação e Direção</option></select></div>
+    <div class="campo-largo"><label for="solTexto">Qual é a solicitação?</label><textarea id="solTexto" rows="3" placeholder="Descreva brevemente o que o aluno precisa..."></textarea></div>
+    <div class="solicitacoes-acoes"><button class="btn green" onclick="registrarSolicitacao()">＋ Registrar solicitação</button><span id="solAviso" style="font-size:13px;color:var(--green)"></span></div>
+  </div>
+  <div style="margin-top:18px;font-weight:800;color:#173d75">Solicitações registradas nesta turma e neste dia</div>
+  <div id="listaSolicitacoes" class="solicitacoes-lista"><div class="solicitacao-vazia">Nenhuma solicitação registrada.</div></div>
 </div>
+</div>
+
+<section class="painel-solicitacoes" id="painelSolicitacoes">
+  <div class="chamada-head"><div><h2>📨 Painel de Gestão de Solicitações</h2><p style="margin:6px 0 0;color:var(--muted);font-size:13px">Consulte, acompanhe e exporte as necessidades encaminhadas pelos alunos.</p></div><span class="pill b">Histórico geral</span></div>
+  <div class="sol-kpis"><div class="sol-kpi"><strong id="solKpiTotal">0</strong><span>Total de solicitações</span></div><div class="sol-kpi"><strong id="solKpiPend">0</strong><span>Pendentes</span></div><div class="sol-kpi"><strong id="solKpiResol">0</strong><span>Resolvidas</span></div></div>
+  <div class="sol-filtros no-print">
+    <label>Data inicial<input type="date" id="solFiltroInicio" onchange="renderPainelSolicitacoes()"></label>
+    <label>Data final<input type="date" id="solFiltroFim" onchange="renderPainelSolicitacoes()"></label>
+    <label>Turma<select id="solFiltroTurma" onchange="renderPainelSolicitacoes()"><option value="">Todas as turmas</option></select></label>
+    <label>Situação<select id="solFiltroStatus" onchange="renderPainelSolicitacoes()"><option value="">Todas</option><option>Pendente</option><option>Em andamento</option><option>Resolvida</option></select></label>
+  </div>
+  <div class="sol-acoes no-print"><button class="btn" onclick="imprimirRelatorioSolicitacoes()">🖨️ Imprimir / Salvar PDF</button><button class="btn green" onclick="exportarSolicitacoesExcel()">📊 Exportar Excel</button><button class="btn gray" onclick="baixarBackupSolicitacoes()">💾 Baixar backup JSON</button><label class="btn gray" style="display:inline-flex;align-items:center;cursor:pointer">♻️ Restaurar backup<input type="file" accept=".json,application/json" onchange="restaurarBackupSolicitacoes(event)" style="display:none"></label></div>
+  <p id="solRelatorioContagem" class="solicitacao-meta">0 solicitações no relatório</p><div id="solRelatorioLista" class="sol-relatorio-lista"><div class="solicitacao-vazia">Nenhuma solicitação registrada ainda.</div></div>
+  <p class="solicitacao-meta no-print" style="margin-top:16px">Os dados ficam neste navegador. Antes de atualizar ou trocar de computador, baixe o backup JSON e depois use “Restaurar backup” na nova versão.</p>
+</section>
 
 <div class="card" id="registrosCard">
 <div class="chamada-head"><h2>📋 Formulário — Registros salvos em tempo real</h2><div class="resumo"><span class="pill g" id="regPres">✅ 0 presentes</span><span class="pill r" id="regFalta">❌ 0 faltas</span><span class="pill b" id="regTotal">0 registros</span></div></div>
@@ -114,24 +184,102 @@ label{display:block;font-size:12px;font-weight:800;letter-spacing:.3px;text-tran
 <footer class="footer-credits"><div class="credits-card"><div class="label">Desenvolvido por</div><div class="names">Professor <span>Michel</span> &nbsp;•&nbsp; <span>Raquel</span> &nbsp;•&nbsp; <span>Tamires</span></div><div class="school-small">E.E. Prof. Neydy de Campos Melges</div></div></footer>
 </main>
 <script>
-const TURMAS=["1ºA","1ºB","1ºC","1ºD","1ºE","1ºF","2ºA","2ºB","2ºC","2ºD","2ºE","2ºF","3ºA","3ºB","3ºC","3ºD"];
+const TURMAS=[
+"1ºA","1ºB","1ºC","1ºD","1ºE","1ºF",
+"2ºA","2ºB","2ºC","2ºD","2ºE","2ºF",
+"3ºA","3ºB","3ºC","3ºD",
+
+"1 Termo A","1 Termo B","1 Termo C","1 Termo D",
+"2 Termo A","2 Termo B","2 Termo C","2 Termo D",
+"3 Termo A","3 Termo B","3 Termo C","3 Termo D"
+];
 const BASE=["ALANA DA SILVA","ALEXSANDRO NOGUEIRA","ALICIA REIS","ANA CLARA BARTOLO","ANDRE RICARDO","ANITA CUSTODIO","CARLOS MARCIEL","DANIEL SOARES","DANILO FERREIRA","EDER SILVA","EMERSON SAMUEL","ENZO SOUZA","FERNANDA SOARES","GEAN CARLOS","GIOVANNA SCHULZE"];
 const DADOS_EMBUTIDOS={"1ºA": ["ADRYAN HIAGO SILVA DE OLIVEIRA", "BRUNO NASCIMENTO DE SOUSA", "CAMILA NASCIMENTO DA CRUZ", "CAROLINE RIBEIRO DA SILVA", "DAVI DE CARVALHO DIAS", "EDUARDO ALVES DA SILVA", "EVERTON CRISBERG COSTA", "FENLEY PIERRE", "GEOVANA CARDOSO DA SILVA", "HENZO SANTOS DE SOUZA", "ISABELLY SOUZA DE MELO", "JAQUELINE DA SILVA CAMPOS", "KAMILY VICTORIA RODRIGUES CORREIA", "LETICIA LOPES PINHATI", "MARJORIE STEPHANNY AMARO DOS SANTOS", "MIRELLA LIMA DE BRITO", "PEDRO HENRIQUE RODRIGUES DA SILVA", "RENAN SILVA DOS SANTOS", "RICARDO HENRYQUE MARTINS OLIVEIRA", "RUAN VIEIRA ARAUJO", "SABRINA DE AZEVEDO EUGENIO", "WESLEY DE SOUZA SANTOS", "YAGO BARRETO SANTOS", "YASMIN TEIXEIRA DE SOUZA", "SAMUEL ANDERSON DE SOUZA COELHO LIMA", "KENNYD BARRETO DA SILVA", "PETERSON ROBERTO OLIVEIRA RODRIGUES", "MIGUEL OLIVEIRA DA COSTA", "DANIEL PEREIRA GOMES", "DANIEL HENRIQUE DE JESUS FARIAS", "MIGUEL JOSE ROCHA NUNES SILVA", "LEONARDO BITENCOURT DOS SANTOS", "EDILSON JUNIO DA SILVA SIMOES", "GUSTAVO DOS SANTOS CRAVEIRO", "ISABELA PEREIRA DE OLIVEIRA", "MURILO HÉBER COSTA BONFIM", "LUAN PABLO TAVARES BAEZA"], "1ºF": ["ADRYAN HIAGO SILVA DE OLIVEIRA", "BRUNO NASCIMENTO DE SOUSA", "CAMILA NASCIMENTO DA CRUZ", "CAROLINE RIBEIRO DA SILVA", "DAVI DE CARVALHO DIAS", "EDUARDO ALVES DA SILVA", "EVERTON CRISBERG COSTA", "FENLEY PIERRE", "GEOVANA CARDOSO DA SILVA", "HENZO SANTOS DE SOUZA", "ISABELLY SOUZA DE MELO", "JAQUELINE DA SILVA CAMPOS", "KAMILY VICTORIA RODRIGUES CORREIA", "LETICIA LOPES PINHATI", "MARJORIE STEPHANNY AMARO DOS SANTOS", "MIRELLA LIMA DE BRITO", "PEDRO HENRIQUE RODRIGUES DA SILVA", "RENAN SILVA DOS SANTOS", "RICARDO HENRYQUE MARTINS OLIVEIRA", "RUAN VIEIRA ARAUJO", "SABRINA DE AZEVEDO EUGENIO", "WESLEY DE SOUZA SANTOS", "YAGO BARRETO SANTOS", "YASMIN TEIXEIRA DE SOUZA", "SAMUEL ANDERSON DE SOUZA COELHO LIMA", "KENNYD BARRETO DA SILVA", "PETERSON ROBERTO OLIVEIRA RODRIGUES", "MIGUEL OLIVEIRA DA COSTA", "DANIEL PEREIRA GOMES", "DANIEL HENRIQUE DE JESUS FARIAS", "MIGUEL JOSE ROCHA NUNES SILVA", "LEONARDO BITENCOURT DOS SANTOS", "EDILSON JUNIO DA SILVA SIMOES", "GUSTAVO DOS SANTOS CRAVEIRO", "ISABELA PEREIRA DE OLIVEIRA", "MURILO HÉBER COSTA BONFIM", "LUAN PABLO TAVARES BAEZA"], "2ºF": ["ALBERTO TEXEIRA DA SILVA", "ALESSANDRA CRISTINA DE OLIVEIRA CAMARGO", "ANNA LUIZA ALVES DO NASCIMENTO", "BEATRIZ BARBOSA DA SILVA", "CALEBE SANTOS REIS", "ELOA FERREIRA FREIRES", "EMANUELLY RIBEIRO CORREA", "GUILHERME NASCIMENTO DA SILVA", "JOÃO VITOR CATOLE FERRAZ", "JOSE BRUNO ELENILDO ALVES", "JOSUE JUNIOR PIRES DOS SANTOS", "KAMILY VITORIA BARROS CARDOSO", "KAYQUE SOUZA BARROS", "KEMILY CRISTINI DA SILVA LIMA", "LAVINIA BERNARDO SOARES QUINTANILHA", "LAYANE GABRIELLE FERNANDES DA SILVA", "LEONARDO DA SILVA DA PAZ", "LIZ LANNY APARECIDA LANDU", "LUIGI DA COSTA FERREIRA", "MATEUS VICTOR MATOS LIMA", "MURILLO DANIEL DA SILVA VILELA", "NATHALLYA SANTOS GUERRA", "NICOLLY DE ANDRADE MARTINS", "PAULO HENRIQUE FEITOSA COSTA", "PEDRO OLIVEIRA DE MENEZES", "QUEROLAINE MARIANE MONTEIRO SOARES", "RUAN VITORINO ALVES PEREIRA", "TAIANE DA SILVA NASCIMENTO", "VICTOR GAMA DA SILVA LEITE", "YASMIN DOS SANTOS QUEIROZ", "YASMIN GOIS DE SOUZA", "RENAN SOUZA LOPES", "AMANDA MENDES ALVES", "GABRIELA OLIVEIRA SANTOS", "MICAELLA ALBINO ANDRIOTTI FONTES", "MARIANA VITORIA LIMA DA SILVA SOUZA", "YASMIN YONNE FERREIRA DOS SANTOS", "KAIO SOUZA LEITE"], "3ºA": ["ADRIEL BELO MACHADO VAZ", "AKYLES FERNANDES BOSCO", "ALICE GABRIELLI VIEIRA DE PAULA", "ANA CLARA ALVES BORGES SOUZA", "ANDRE LUIZ GUEDES MATIAS PEREIRA DOS SANTOS", "DANIEL GUIMARAES DOS SANTOS", "DAVI LUIZ DA SILVA SANTOS", "EMILLY DE SOUSA RODRIGUES", "ENZO VINICIUS VIEIRA KALICHAK", "GABRIELLA TAVARES DA SILVA", "GUSTAVO COSTA BRITO", "HELEN NAYARA DA SILVA SÃO PEDRO", "ISABELLY CHRISTINE COELHO PAULINO", "JELIANE MENDES DE OLIVEIRA", "JHONATA APARECIDO DE SOUZA VALE", "JULIANA PORTUGAL FERREIRA", "KAUA DA SILVA SANTOS", "KELVIN CACIANO MIRANDA", "LARA HELOÁ SILVA RAMOS", "LEONARDO APARECIDO OLIVEIRA MOREIRA SILVA", "LIVIA KETLYN BISSACO XAVIER", "LOHANN SANTOS", "LUCAS GABRIEL DO NASCIMENTO SOUSA", "LUÍS MIGUEL BATISTA DOS SANTOS", "MARIA EDUARDA SILVA LIMA", "MATEUS DOS PRAZERES SILVA", "MATHEUS SILVA CORREIA", "MAYSA LOPES DE SOUSA", "MOISES ELIAS LIMA PAES", "MURILLO VINICIUS BALLESTERO PESSOA", "PEDRO RIBEIRO PEREIRA", "PYETRO HENRIQUE CAVALCANTE DA SILVA", "REBECCA GUEDES DE FRANCA", "RYAN APOLINARIO SALDANA", "THAILLANY ANGELA MENDES", "YASMIM SANTOS ALMEIDA", "YASMIN SAORI DE CARVALHO ARROYO", "YASMIN GOMES DOS SANTOS", "WALLACE BARBOSA DE JESUS SANTOS", "ANGELO GABRIEL MOREIRA DE ALMEIDA"], "3ºB": ["ARTHUR DA SILVA ARAUJO", "ARTHUR FERREIRA CALAZANS", "ARTUR PEREIRA DAS NEVES", "BIANCA GALDINO MENDES", "BRENDO GUSTAVO SILVA ALMEIDA", "CAIO GABRIEL DA SILVA ANDRADE", "CAMILI VITORIA SANTOS DA SILVA", "CAUÃ BARBOSA RIOS", "DAVI BRITO DOS REIS", "DEBORA MIRANDA DOS REIS", "EDER SOARES BASTOS DE MEDEIROS", "ELOA CARVALHO DA SILVA", "FELIPE KASSM PEREIRA", "GUSTAVO SOUSA SILVA", "GUSTHAVO CASSIANO GUIMARAES DE OLIVEIRA", "HELBERTHY PEREIRA DOS SANTOS", "HENRIQUE SANTOS FERREIRA", "HENRIQUE SOUZA", "ISABELLY CRISTINA EVANGELISTA SILVA", "JAMILY FERREIRA DE ASSUNCAO", "JOAO PACCANARO", "JOSIANY ALVES VIANA", "JULIA BERNARDO DOS SANTOS", "KATHELLYN MORAES DIAS", "KAUANY GUILHERME DE OLIVEIRA", "KEVIN GABRIEL CAMARGO", "LEONARDO DOS SANTOS DAMIAO", "MARCELO SANTOS COELHO", "MARIANI FELIPE SILVEIRA", "NIKAELLY MARCELINO FRIDERIK BERNARDES", "OTÁVIO AUGUSTO GAIA BUCK", "RAFAELA GOMES ALVES", "RAYANE DE OLIVEIRA SANTOS", "RYAN MARCELO FRANCISCO DOS SANTOS", "SAMUEL DOS SANTOS COSTA", "SARA MIRIAM SALES DE OLIVEIRA", "SARA YASMIN SOUSA COSTA", "SARAH STEFFANY FERREIRA", "VITORIA VILELA DE MELO", "WESLEY DE OLIVEIRA DOMINGUES", "THIAGO FILIPE RAMON DE BARROS"], "3ºC": ["ALEXANDRA ROCHA FARIA", "ANA LUIZA VIEIRA BOSISIO", "AUGUSTO MIGUEL SANTIAGO DA SILVA", "BEATRIZ ALVES DOS SANTOS", "DAVID MARQUES DOS SANTOS", "EDUARDA ANDREIA DA SILVA SANTOS", "ELOISA ALVES DE CARVALHO", "FELIPE DOS SANTOS SOUZA", "GEOVANNA GONCALVES RIBEIRO", "GUILHERME FERNANDES DE AMORIM", "GUILHERME LIMA BEZERRA", "ISABELLY SANTOS SOUZA", "JULIA NATALLY SANTOS DA SILVA", "KAROLYNE PEREIRA LOPES", "KAWAN RODRIGUES DA SILVA", "KAYC JOSÉ DE ABREU", "LEONARDO SILVA BARBOSA", "LIVIA AMERICO DE SOUZA", "LUCAS GUILHERME SILVA", "LUDMILLA RENATA PEREIRA DA SILVA", "MARIA GABRIELA LAURINDO COUTINHO", "MILENA PEREIRA DO NASCIMENTO", "NICOLAS ALMEIDA DE SOUZA COELHO", "NIKOLLY ABREU DOMINGOS", "PEDRO HENRIQUE GOMES DO NASCIMENTO", "PIETRO GABRIEL MARTINS TOZATTO", "RAYANE VILELA DA SILVA", "RAYSSA ROCHA SANTOS", "REBECA KIMBERLY FERREIRA ZANZINI", "RENAN MARTINS GODOY", "RODRIGO ALVES DE SOUZA", "RYAN SILVA VIDAL", "VITORIA TORQUATO DE SOUZA LIMA", "WILLISON ALEXSSANDER DA SILVA", "YASMIM QUEIROZ RIBEIRO", "YASMIN DIAS", "KEMILY KAILANE SILVA ALMEIDA", "JOAO GUILHERME TEIXEIRA SANTOS DE SA", "RHAUAN JOSE SILVA DOS ANJOS", "MIRIELY NASCIMENTO SILVA", "RAISSA RAFAELA SOUZA DA SILVA"], "3ºD": ["ALEXSANDRO APARECIDO NOGUEIRA DOS SANTOS", "ALICIA REIS OLIVEIRA", "ANA CLARA BARTOLO SALAZAR", "ANDRE RICARDO MACEDO DA SILVA", "ANITA CUSTODIO SANTOS SOUZA", "CARLOS MARCIEL PEREIRA NEVES", "DANIEL SOARES DA SILVA", "DANILO FERREIRA SILVA", "EDER SILVA DOS SANTOS", "EMERSON SAMUEL SOUZA SANTOS DOMINGOS", "ENZO SOUZA SANTOS", "FERNANDA SOARES DE JESUS", "GEAN CARLOS RIBEIRO NASCIMENTO", "GIOVANNA SCHULZE DA SILVA", "JAMYLLE DE SOUZA COELHO LIMA", "JOÃO ARTHUR MARTINS DA SILVA NASCIMENTO", "JÚLIA MARIA PEDRO", "KAIO GUILHERME DA SILVA LIMA", "KAUÃ GOMES VIEIRA", "KAUAN FERNANDES NASCIMENTO", "KAUÊ HENRIQUE DA SILVA VIEIRA", "KELLVYN TEIXEIRA", "LARISSA FERREIRA DA SILVA", "LUANA VITORIA FREITAS DE MELO", "MARIANA PATRICIA GIOVANI DE SA", "MATHEUS JOSÉ LIMA ANTONIO", "MATIAS DA CONCEICAO SOUSA JUNIOR", "MIGUEL RIBEIRO DE CASTRO", "NICOLE VITORIA VIEIRA DE JESUS ALVES", "RAISSA RILLARY SOUZA SILVA", "RENAN GABRIEL CARDOSO DE OLIVEIRA", "RYAN MARTINS NERY", "SARAH INACIO MARTINS", "THAMIRES SANTANA VIANA", "THAYSSA ARRUDA DOS SANTOS MOREIRA", "VINICIUS AVELOIS NASCIMENTO", "WESLEY SANTOS BARROS DA SILVA", "KAIK VIEIRA GOMES", "ALANA DA SILVA MATIAS GONZAGA", "STELLA LEAL DE CAMPOS"]};
 let listas=JSON.parse(localStorage.getItem("chamada_listas")||"null");
-if(!listas){listas={};TURMAS.forEach(t=>listas[t]=(DADOS_EMBUTIDOS[t]||[]).slice());localStorage.setItem("chamada_listas",JSON.stringify(listas));}
-else if(Object.keys(listas).length!==TURMAS.length || !TURMAS.every(t=>t in listas)){ listas={}; TURMAS.forEach(t=>listas[t]=(DADOS_EMBUTIDOS[t]||[]).slice()); localStorage.setItem("chamada_listas",JSON.stringify(listas)); }
-else { // dados embutidos do Excel mandam — corrige lista velha de exemplo que ficou salva
-  TURMAS.forEach(t=>{ if(DADOS_EMBUTIDOS[t]) listas[t]=DADOS_EMBUTIDOS[t].slice(); });
-  localStorage.setItem("chamada_listas",JSON.stringify(listas));
-}
+if(!listas) listas={};
+// Migra a estrutura sem apagar listas já editadas: acrescenta as novas turmas EJA.
+TURMAS.forEach(t=>{
+  if(!Array.isArray(listas[t])) listas[t]=(DADOS_EMBUTIDOS[t]||[]).slice();
+  else if(DADOS_EMBUTIDOS[t]) listas[t]=DADOS_EMBUTIDOS[t].slice();
+});
+localStorage.setItem("chamada_listas",JSON.stringify(listas));
 let chamadas=JSON.parse(localStorage.getItem("chamada_registros")||"{}"); // chave "AAAA-MM-DD|TURMA" -> {nome:"P"/"F"}
 let viewAno,viewMes,selData,selTurma=null;
+let chamadaAtivaId=null;
 const hoje=new Date();viewAno=hoje.getFullYear();viewMes=hoje.getMonth();selData=fmt(hoje);
 function fmt(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
 function fmtBR(iso){const [a,m,d]=iso.split("-");return d+"/"+m+"/"+a;}
 function key(turma){return selData+"|"+turma;}
 function salvarListas(){localStorage.setItem("chamada_listas",JSON.stringify(listas));}
 function salvarChamadas(){localStorage.setItem("chamada_registros",JSON.stringify(chamadas));}
+let solicitacoes=JSON.parse(localStorage.getItem("chamada_solicitacoes")||"[]");
+if(!Array.isArray(solicitacoes)) solicitacoes=[];
+function salvarSolicitacoes(){localStorage.setItem("chamada_solicitacoes",JSON.stringify(solicitacoes));}
+function escaparHTML(valor){return String(valor??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function atualizarAlunosSolicitacao(){
+  const campo=document.getElementById("solAluno"); if(!campo)return;
+  const atual=campo.value, alunos=listas[selTurma]||[];
+  campo.innerHTML='<option value="">Selecione o aluno</option>'+alunos.map(n=>`<option value="${escaparHTML(n)}">${escaparHTML(n)}</option>`).join("");
+  if(alunos.includes(atual))campo.value=atual;
+}
+function renderSolicitacoes(){
+  const area=document.getElementById("listaSolicitacoes"); if(!area)return;
+  // Exibe apenas os registros da sessão de chamada atualmente aberta.
+  const itens=solicitacoes.filter(x=>x.chamadaId===chamadaAtivaId && x.data===selData && x.turma===selTurma).sort((a,b)=>(b.criadaEm||0)-(a.criadaEm||0));
+  area.innerHTML=itens.length?itens.map(x=>`<div class="solicitacao-item"><div style="min-width:0;flex:1"><strong>${escaparHTML(x.aluno)}</strong> <span class="pill b" style="padding:4px 9px;font-size:11px">${escaparHTML(x.destino)}</span><p>${escaparHTML(x.texto)}</p><div class="solicitacao-meta">${escaparHTML(x.horario||"")} · ${escaparHTML(x.data.split("-").reverse().join("/"))}</div><div class="solicitacoes-form" style="margin-top:10px"><div><label>Situação</label><select class="sol-status" onchange="atualizarSolicitacao('${x.id}','status',this.value)"><option ${(!x.status||x.status==='Pendente')?'selected':''}>Pendente</option><option ${x.status==='Em andamento'?'selected':''}>Em andamento</option><option ${x.status==='Resolvida'?'selected':''}>Resolvida</option></select></div><div><label>Encaminhamento / retorno</label><input class="sol-encaminhamento" value="${escaparHTML(x.encaminhamento||'')}" placeholder="Registrar providência..." onchange="atualizarSolicitacao('${x.id}','encaminhamento',this.value)"></div></div></div><button class="btn red small no-print" onclick="excluirSolicitacao('${x.id}')">Excluir</button></div>`).join(""):'<div class="solicitacao-vazia">Nenhuma solicitação registrada para esta turma e este dia.</div>';
+}
+let solicitacaoRegistrando=false;
+function registrarSolicitacao(){
+  if(solicitacaoRegistrando)return;
+  const campoAluno=document.getElementById("solAluno");
+  const aluno=campoAluno.value;
+  const destino=document.getElementById("solDestino").value;
+  const texto=document.getElementById("solTexto").value.trim();
+  const aviso=document.getElementById("solAviso");
+  if(!chamadaAtivaId || !selTurma){aviso.textContent="Abra uma turma antes de registrar.";return;}
+  if(!aluno || !(listas[selTurma]||[]).includes(aluno)){aviso.textContent="Selecione um aluno válido da turma atual.";return;}
+  if(!texto){aviso.textContent="Descreva a solicitação antes de registrar.";return;}
+  // Impede duplicidade do mesmo pedido dentro da mesma sessão.
+  const chave=x=>[x.chamadaId,x.aluno,x.destino,String(x.texto||"").trim().toLocaleLowerCase("pt-BR")].join("|");
+  const novo={chamadaId:chamadaAtivaId,aluno,destino,texto};
+  if(solicitacoes.some(x=>chave(x)===chave(novo))){aviso.textContent="Esta mesma solicitação já foi registrada nesta chamada.";return;}
+  solicitacaoRegistrando=true;
+  const agora=new Date();
+  solicitacoes.push({id:String(Date.now())+Math.random().toString(36).slice(2,7),...novo,data:selData,turma:selTurma,status:"Pendente",encaminhamento:"",criadaEm:agora.getTime(),horario:agora.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})});
+  salvarSolicitacoes();campoAluno.value="";document.getElementById("solTexto").value="";aviso.textContent="Solicitação registrada!";
+  renderSolicitacoes();renderPainelSolicitacoes();solicitacaoRegistrando=false;
+}
+function excluirSolicitacao(id){if(!confirm("Excluir esta solicitação?"))return;solicitacoes=solicitacoes.filter(x=>x.id!==id);salvarSolicitacoes();renderSolicitacoes();renderPainelSolicitacoes();}
+function atualizarSolicitacao(id,campo,valor){const item=solicitacoes.find(x=>x.id===id);if(!item)return;item[campo]=String(valor||'').trim();salvarSolicitacoes();renderPainelSolicitacoes();}
+function filtrarSolicitacoes(){
+  // O painel mostra exclusivamente solicitações criadas na chamada atualmente aberta.
+  // Registros de chamadas anteriores permanecem armazenados, mas não se misturam ao relatório atual.
+  if(!chamadaAtivaId)return [];
+  const turma=document.getElementById('solFiltroTurma')?.value||'',status=document.getElementById('solFiltroStatus')?.value||'';
+  return solicitacoes.filter(x=>x.chamadaId===chamadaAtivaId&&(!turma||x.turma===turma)&&(!status||(x.status||'Pendente')===status)).sort((a,b)=>(b.criadaEm||0)-(a.criadaEm||0));
+}
+function renderPainelSolicitacoes(){
+  const area=document.getElementById('solRelatorioLista');if(!area)return;const itens=filtrarSolicitacoes();
+  const total=itens.length,pend=itens.filter(x=>(x.status||'Pendente')==='Pendente').length,and=itens.filter(x=>x.status==='Em andamento').length,res=itens.filter(x=>x.status==='Resolvida').length;
+  document.getElementById('solKpiTotal').textContent=total;document.getElementById('solKpiPend').textContent=pend;document.getElementById('solKpiResol').textContent=res;
+  area.innerHTML=itens.length?itens.map(x=>`<article class="sol-relatorio-item"><h4>${escaparHTML(x.aluno)} — ${escaparHTML(x.turma)}</h4><div class="sol-relatorio-meta">${escaparHTML(fmtBR(x.data))} · ${escaparHTML(x.destino)} · ${escaparHTML(x.horario||'')}</div><p>${escaparHTML(x.texto)}</p><div><b>Situação:</b> ${escaparHTML(x.status||'Pendente')}</div>${x.encaminhamento?`<p><b>Encaminhamento:</b> ${escaparHTML(x.encaminhamento)}</p>`:''}</article>`).join(''):'<div class="solicitacao-vazia">Nenhuma solicitação encontrada com os filtros selecionados.</div>';
+  document.getElementById('solRelatorioContagem').textContent=itens.length+' solicitação(ões) no relatório';
+}
+function dataNomeRelatorio(itens){const iso=itens?.[0]?.data||selData||fmt(new Date());return String(iso).split('-').reverse().join('-');}
+function imprimirRelatorioSolicitacoes(){const itens=filtrarSolicitacoes();renderPainelSolicitacoes();const tituloAnterior=document.title;document.title='Solicitacoes_'+dataNomeRelatorio(itens);document.body.classList.add('print-solicitacoes');const restaurar=()=>{document.title=tituloAnterior;document.body.classList.remove('print-solicitacoes');window.removeEventListener('afterprint',restaurar);};window.addEventListener('afterprint',restaurar);window.print();setTimeout(restaurar,1500);}
+function exportarSolicitacoesExcel(){if(typeof XLSX==='undefined'){alert('Biblioteca Excel não carregada.');return;}const itens=filtrarSolicitacoes();const rows=[['Data','Turma','Aluno','Destino','Solicitação','Situação','Encaminhamento','Horário']];itens.forEach(x=>rows.push([fmtBR(x.data),x.turma,x.aluno,x.destino,x.texto,x.status||'Pendente',x.encaminhamento||'',x.horario||'']));const ws=XLSX.utils.aoa_to_sheet(rows);ws['!cols']=[{wch:13},{wch:16},{wch:30},{wch:24},{wch:55},{wch:18},{wch:45},{wch:10}];const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Solicitações');XLSX.writeFile(wb,'Solicitacoes_'+dataNomeRelatorio(itens)+'.xlsx');}
+function baixarBackupSolicitacoes(){const pacote={tipo:'backup-solicitacoes-ney​dy',versao:1,exportadoEm:new Date().toISOString(),solicitacoes};const blob=new Blob([JSON.stringify(pacote,null,2)],{type:'application/json;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='Backup_Solicitacoes_Alunos_'+fmt(new Date())+'.json';a.click();URL.revokeObjectURL(url);}
+function restaurarBackupSolicitacoes(ev){const file=ev.target.files?.[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const obj=JSON.parse(reader.result);const arr=Array.isArray(obj)?obj:obj.solicitacoes;if(!Array.isArray(arr))throw new Error('Arquivo não contém uma lista de solicitações válida.');if(!confirm('Importar '+arr.length+' registro(s)? Os registros atuais serão preservados e não haverá duplicação por identificador.'))return;const mapa=new Map(solicitacoes.map(x=>[String(x.id),x]));arr.forEach(x=>{if(x&&x.id!=null)mapa.set(String(x.id),{status:'Pendente',...x});});solicitacoes=[...mapa.values()];salvarSolicitacoes();renderPainelSolicitacoes();renderSolicitacoes();alert('Backup restaurado! Total atual: '+solicitacoes.length+' solicitação(ões).');}catch(e){alert('Não foi possível restaurar o backup: '+e.message);}finally{ev.target.value='';}};reader.readAsText(file,'utf-8');}
+
+function inicializarPainelSolicitacoes(){
+  const sel=document.getElementById('solFiltroTurma');
+  if(sel)sel.innerHTML='<option value="">Todas as turmas</option>'+TURMAS.map(t=>`<option value="${escaparHTML(t)}">${escaparHTML(t)}</option>`).join('');
+  const inicio=document.getElementById('solFiltroInicio'),fim=document.getElementById('solFiltroFim');
+  const dataPadrao=selData||fmt(new Date());
+  if(inicio&&!inicio.value)inicio.value=dataPadrao;
+  if(fim&&!fim.value)fim.value=dataPadrao;
+  renderPainelSolicitacoes();
+}
 function renderCalendario(){
   const nomes=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
   document.getElementById("mesTitulo").textContent=nomes[viewMes]+" de "+viewAno;
@@ -150,19 +298,34 @@ function renderCalendario(){
   grid.innerHTML=h;
   document.getElementById("diaSel").textContent=fmtBR(selData);
 }
-function selecionarDia(iso){selData=iso;selTurma=null;document.getElementById("chamadaCard").style.display="none";renderCalendario();renderSeries();renderRegistros();
+function selecionarDia(iso){selData=iso;selTurma=null;chamadaAtivaId=null;const fi=document.getElementById("solFiltroInicio"),ff=document.getElementById("solFiltroFim");if(fi)fi.value=iso;if(ff)ff.value=iso;document.getElementById("chamadaCard").style.display="none";renderCalendario();renderSeries();renderRegistros();inicializarPainelSolicitacoes();
 (async()=>{ pastaHandle=await carregarHandle(); atualizarStatusPasta(); })();}
 function mudarMes(n){let a=viewAno,m=viewMes+n;if(m<0){m=11;a--;}if(m>11){m=0;a++;}if(a<2026||(a===2026&&m<10))return;if(a>2027||(a===2027&&m>11))return;viewAno=a;viewMes=m;renderCalendario();}
 function renderSeries(){
   const el=document.getElementById("series");let h="";
   [1,2,3].forEach(s=>{
-    h+=`<div class="series-title">${s}ª Série</div><div class="turmas">`;
-    for(let l=0;l<6;l++){const t=s+"º"+String.fromCharCode(65+l);const ch=chamadas[key(t)]||{};const p=Object.values(ch).filter(v=>v==="P").length,f=Object.values(ch).filter(v=>v==="F").length;const total=(listas[t]||[]).length;
-      h+=`<div class="turma-card ${selTurma===t?"active":""}" onclick="abrirTurma('${t}')"><div class="big">${t}</div><div class="small">${total?total+" alunos":"— toque para carregar do Excel —"}</div><div class="mini" style="color:${f>0?"#b42318":"#067647"}">${ch&&Object.keys(ch).length?"✅ "+p+" &nbsp; ❌ "+f:"— sem chamada —"}</div></div>`;}
+    const regularSelecionada=selTurma===s+"ºA" || (selTurma && selTurma.startsWith(s+"º"));
+    const ejaSelecionada=selTurma && selTurma.startsWith(s+" Termo ");
+    h+=`<details class="grupo-anos" ${regularSelecionada||ejaSelecionada?"open":""}>`;
+    h+=`<summary>${s}º anos <span style="font-size:12px;font-weight:700;color:var(--muted);margin-left:auto;margin-right:8px">Ensino Médio + EJA</span></summary><div class="grupo-conteudo">`;
+    h+=`<div class="series-title">${s}ª Série — Ensino Médio Regular</div><div class="turmas">`;
+    for(let l=0;l<6;l++){
+      const t=s+"º"+String.fromCharCode(65+l);
+      const ch=chamadas[key(t)]||{},p=Object.values(ch).filter(v=>v==="P").length,f=Object.values(ch).filter(v=>v==="F").length,total=(listas[t]||[]).length;
+      h+=`<div class="turma-card ${selTurma===t?"active":""}" onclick="abrirTurma('${t}')"><div class="big">${t}</div><div class="small">${total?total+" alunos":"— toque para carregar do Excel —"}</div><div class="mini" style="color:${f>0?"#b42318":"#067647"}">${Object.keys(ch).length?"✅ "+p+" &nbsp; ❌ "+f:"— sem chamada —"}</div></div>`;
+    }
     h+="</div>";
+    h+=`<div class="series-title">${s}º Termo — EJA</div><div class="turmas eja-turmas">`;
+    for(let l=0;l<4;l++){
+      const letra=String.fromCharCode(65+l);
+      const t=s+" Termo "+letra;
+      const ch=chamadas[key(t)]||{},p=Object.values(ch).filter(v=>v==="P").length,f=Object.values(ch).filter(v=>v==="F").length,total=(listas[t]||[]).length;
+      h+=`<div class="turma-card ${selTurma===t?"active":""}" onclick="abrirTurma('${t}')"><div class="big">${s}º Termo ${letra}</div><div class="small">${total?total+" alunos":"— toque para carregar do Excel —"}</div><div class="mini" style="color:${f>0?"#b42318":"#067647"}">${Object.keys(ch).length?"✅ "+p+" &nbsp; ❌ "+f:"— sem chamada —"}</div></div>`;
+    }
+    h+="</div></div></details>";
   });
   el.innerHTML=h;
-  document.getElementById("resumoGeral").textContent=selTurma?("Dia "+fmtBR(selData)+" — Turma "+selTurma):("Dia "+fmtBR(selData)+" — clique em uma turma abaixo");
+  document.getElementById("resumoGeral").textContent=selTurma? ("Dia "+fmtBR(selData)+" — Turma "+selTurma):("Dia "+fmtBR(selData)+" — abra o menu do ano desejado");
 }
 // --- Pasta 2026 > Chamada (File System Access API) ---
 let pastaHandle=null;
@@ -183,43 +346,80 @@ async function conectarPasta(){
   }catch(e){ if(e.name!=="AbortError") alert("Não consegui conectar a pasta: "+e.message); }
 }
 async function testarPasta(){ const ok=await buscarArquivoTurma("1ºA"); if(ok) abrirTurma("1ºA"); }
-async function lerDaPasta(nome){
+async function obterArquivosDaPasta(){
   if(!pastaHandle) pastaHandle=await carregarHandle();
-  if(!pastaHandle) return null;
+  if(!pastaHandle) return [];
   try{
-    // Tenta com permissão já dada; se perdeu, pede de novo
     const perm=await pastaHandle.queryPermission({mode:"read"});
-    if(perm!=="granted"){ const p2=await pastaHandle.requestPermission({mode:"read"}); if(p2!=="granted") return null; }
-    const fh=await pastaHandle.getFileHandle(nome);
-    return await fh.getFile();
-  }catch(e){ return null; }
+    if(perm!=="granted"){
+      const p2=await pastaHandle.requestPermission({mode:"read"});
+      if(p2!=="granted") return [];
+    }
+    const arquivos=[];
+    for await (const [nome,handle] of pastaHandle.entries()){
+      if(handle.kind==="file" && /\.xlsx?$/i.test(nome)) arquivos.push({nome,handle});
+    }
+    return arquivos;
+  }catch(e){ return []; }
+}
+function normalizarNomeArquivo(s){
+  return String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().replace(/[^A-Z0-9]+/g," ").trim().replace(/\s+/g," ");
+}
+function arquivoCorrespondeTurma(nome,t){
+  const n=normalizarNomeArquivo(nome.replace(/\.xlsx?$/i,""));
+  const eja=String(t).match(/^([123])\s+Termo\s+([A-D])$/i);
+  if(eja){
+    const termo=eja[1],letra=eja[2].toUpperCase();
+    // Aceita prefixos/sufixos do nome do arquivo, desde que identifique claramente o termo e a letra.
+    const padrao=new RegExp(`(?:^| )${termo} TERMO ${letra}(?: |$)`);
+    const abreviado=new RegExp(`(?:^| )${termo} T ${letra}(?: |$)`);
+    const compacto=new RegExp(`(?:^| )${termo}T${letra}(?: |$)`);
+    return padrao.test(n)||abreviado.test(n)||compacto.test(n);
+  }
+  const m=String(t).match(/^([123])º?([A-F])$/i);
+  if(m){
+    const padrao=new RegExp(`(?:^| )${m[1]} ${m[2].toUpperCase()}(?: |$)`);
+    const compacto=new RegExp(`(?:^| )${m[1]}${m[2].toUpperCase()}(?: |$)`);
+    return padrao.test(n)||compacto.test(n);
+  }
+  return false;
+}
+async function lerArquivoDaPasta(handle,t){
+  try{
+    const file=await handle.getFile();
+    const buf=await file.arrayBuffer();
+    const wb=XLSX.read(buf,{type:"array"});
+    const nomeAba=wb.SheetNames.find(n=>n.toLowerCase().includes("aluno"))||wb.SheetNames[0];
+    const rows=XLSX.utils.sheet_to_json(wb.Sheets[nomeAba],{header:1});
+    const res=aplicarAlunos(rows,t);
+    return !!res;
+  }catch(e){ return false; }
 }
 async function buscarArquivoTurma(t){
-  const base=t.replace("º","");
-  const nomes=[`${base}_Noite.xlsx`,`${base}_Manha.xlsx`,`${base}_Manhã.xlsx`,`${base}_Tarde.xlsx`,`${base}.xlsx`];
-  // 1) Pasta conectada (salva) — é aqui que entra a sua autonomia: atualizou o Excel, ele lê o novo
-  for(const nome of nomes){
-    const file=await lerDaPasta(nome);
-    if(file){
-      try{
-        const buf=await file.arrayBuffer();
-        const wb=XLSX.read(buf,{type:"array"}); const nomeAba=wb.SheetNames.find(n=>n.toLowerCase().includes("aluno"))||wb.SheetNames[0];
-        const rows=XLSX.utils.sheet_to_json(wb.Sheets[nomeAba],{header:1});
-        const res=aplicarAlunos(rows, t);
-        if(res) return true;
-      }catch(e){}
-    }
+  // Primeiro procura pelo nome exato e, depois, percorre os arquivos da pasta.
+  // Isso permite nomes longos como MAPAO_NEYDY_..._1_TERMO_A_....xlsx.
+  const arquivos=await obterArquivosDaPasta();
+  const encontrados=arquivos.filter(a=>arquivoCorrespondeTurma(a.nome,t));
+  for(const arq of encontrados){ if(await lerArquivoDaPasta(arq.handle,t)) return true; }
+  // Compatibilidade com arquivos publicados/servidos junto ao HTML.
+  const eja=String(t).match(/^([123])\s+Termo\s+([A-D])$/i);
+  const nomes=[];
+  if(eja){
+    const termo=eja[1],letra=eja[2].toUpperCase();
+    nomes.push(`${termo} Termo ${letra}_Noite.xlsx`,`${termo} Termo ${letra}.xlsx`,`${termo}º Termo ${letra}_Noite.xlsx`,`${termo}º Termo ${letra}.xlsx`,`${termo}T${letra}_Noite.xlsx`,`${termo}T${letra}.xlsx`);
+  }else{
+    const base=t.replace("º","");
+    nomes.push(`${base}_Noite.xlsx`,`${base}_Manha.xlsx`,`${base}_Manhã.xlsx`,`${base}_Tarde.xlsx`,`${base}.xlsx`);
   }
-  // 2) Se o HTML estiver num servidor com a pasta 2026/Chamada/, lê direto sem conectar
   for(const nome of nomes){
-    for(const caminho of [`2026/Chamada/${nome}`, `Chamada/${nome}`, nome]){
+    for(const caminho of [`2026/Chamada/${nome}`,`Chamada/${nome}`,nome]){
       try{
         const resp=await fetch(caminho); if(!resp.ok) continue;
         const buf=await resp.arrayBuffer();
-        const wb=XLSX.read(buf,{type:"array"}); const nomeAba=wb.SheetNames.find(n=>n.toLowerCase().includes("aluno"))||wb.SheetNames[0];
+        const wb=XLSX.read(buf,{type:"array"});
+        const nomeAba=wb.SheetNames.find(n=>n.toLowerCase().includes("aluno"))||wb.SheetNames[0];
         const rows=XLSX.utils.sheet_to_json(wb.Sheets[nomeAba],{header:1});
-        const res=aplicarAlunos(rows, t);
-        if(res) return true;
+        if(aplicarAlunos(rows,t)) return true;
       }catch(e){}
     }
   }
@@ -227,19 +427,24 @@ async function buscarArquivoTurma(t){
 }
 async function abrirTurma(t){
   // Mostra na hora o que já tem (embutido), e em segundo plano tenta ler o Excel atualizado da pasta
-  selTurma=t;renderSeries();
+  selTurma=t;chamadaAtivaId=String(Date.now())+Math.random().toString(36).slice(2,8);renderSeries();
+  // Nova abertura inicia uma sessão limpa; não reaproveita aluno selecionado anteriormente.
+  const alunoSolicitacao=document.getElementById("solAluno");if(alunoSolicitacao)alunoSolicitacao.value="";
+  const textoSolicitacao=document.getElementById("solTexto");if(textoSolicitacao)textoSolicitacao.value="";
+  const avisoSolicitacao=document.getElementById("solAviso");if(avisoSolicitacao)avisoSolicitacao.textContent="";
   const card=document.getElementById("chamadaCard");card.style.display="block";
   document.getElementById("turmaTitulo").textContent=t+" — "+fmtBR(selData);
   document.getElementById("editTurma").textContent=t;
   document.getElementById("editLista").value=(listas[t]||[]).join("\n");
   renderLista();
+  atualizarAlunosSolicitacao();renderSolicitacoes();
   card.scrollIntoView({behavior:"smooth",block:"start"});
   const log=document.getElementById("logPlanilha");
   try{
     const antes=(listas[t]||[]).length;
     const ok=await buscarArquivoTurma(t);
     if(ok){ renderSeries(); renderLista(); const depois=(listas[t]||[]).length; if(log) log.textContent=`✅ ${t}: ${depois} alunos ativos lidos do Excel da pasta Chamada.${depois!==antes?" (atualizado!)":""}`; }
-    else if(log && (listas[t]||[]).length===0) log.textContent=`ℹ️ ${t}: sem lista ainda. Conecte a pasta Chamada (1 vez) ou coloque o ${t.replace("º","")}_Noite.xlsx na pasta Chamada e clique de novo.`;
+    else if(log && (listas[t]||[]).length===0) log.textContent=`ℹ️ ${t}: sem lista ainda. Conecte a pasta Chamada (1 vez), coloque o Excel da turma na pasta e clique de novo.`;
     else if(log) log.textContent=`✅ ${t}: ${(listas[t]||[]).length} alunos (lista salva). Para ler o Excel atualizado da pasta, conecte a pasta Chamada 1 vez no card acima.`;
   }catch(e){}
 }
@@ -283,7 +488,7 @@ function salvarLista(){
   listas[selTurma]=nomes;salvarListas();
   // limpa marcações antigas de nomes que saíram
   const k=key(selTurma);if(chamadas[k]){for(const n of Object.keys(chamadas[k]))if(!nomes.includes(n))delete chamadas[k][n];salvarChamadas();}
-  document.getElementById("editBox").classList.add("hidden");renderSeries();renderLista();
+  document.getElementById("editBox").classList.add("hidden");renderSeries();renderLista();atualizarAlunosSolicitacao();renderSolicitacoes();
   alert("Lista de "+selTurma+" atualizada com "+nomes.length+" alunos.");
 }
 function renderRegistros(){
@@ -386,8 +591,14 @@ function normTxt(v){return String(v??"").trim();}
 function acharColuna(cols, palavras){ const n=cols.map(c=>c.toLowerCase().replace(/[^a-z0-9]/g,"")); for(const p of palavras){ const i=n.findIndex(c=>c.includes(p)); if(i>=0) return i; } return -1; }
 function aplicarAlunos(rows, turmaForcada){
   if(!rows.length) return 0;
-  // Normaliza a turma forçada: "1A" -> "1ºA"
-  if(turmaForcada){ const mm=String(turmaForcada).toUpperCase().replace(/º|°/g,"").match(/^([123])\s*([A-F])/); if(mm) turmaForcada=mm[1]+"º"+mm[2]; }
+  // Normaliza a turma forçada, preservando a identificação dos termos EJA.
+  if(turmaForcada){
+    const tf=String(turmaForcada).toUpperCase().replace(/º|°/g,"").replace(/\s+/g," ").trim();
+    const me=tf.match(/^([123])\s*TERMO\s*([A-D])$/);
+    const mr=tf.replace(/\s+/g,"").match(/^([123])([A-F])$/);
+    if(me) turmaForcada=me[1]+" Termo "+me[2];
+    else if(mr) turmaForcada=mr[1]+"º"+mr[2];
+  }
   // Acha a linha do cabeçalho (a que tem "Nome do Aluno") — no CSV da SED ela não é a primeira linha
   let hi=0; for(let i=0;i<rows.length;i++){ const txt=rows[i].join(" ").toLowerCase(); if(txt.includes("nome do aluno")||txt.includes("nome")&&txt.includes("situa")){ hi=i; break; } }
   const header=rows[hi].map(c=>normTxt(c));
@@ -404,12 +615,15 @@ function aplicarAlunos(rows, turmaForcada){
     const ra=iRA>=0?normTxt(rows[r][iRA]):"";
     const chave=ra||nome.toUpperCase();
     let turma="";
-    if(iTurma>=0) turma=normTxt(rows[r][iTurma]).toUpperCase().replace(/\s+/g,"");
-    else if(turmaForcada) turma=turmaForcada;
+    if(turmaForcada) turma=turmaForcada;
+    else if(iTurma>=0) turma=normTxt(rows[r][iTurma]).toUpperCase().replace(/\s+/g,"");
     else { alert("Este CSV não tem coluna de Turma. Escolha a turma em 'Este CSV é de qual turma?' antes de subir."); return 0; }
-    turma=turma.replace(/º/g,"").replace(/°/g,"");
-    const m=turma.match(/^([123])\s*([A-F])/); if(!m){ ignorados++; continue; }
-    turma=m[1]+"º"+m[2];
+    turma=turma.replace(/º/g,"").replace(/°/g,"").replace(/\s+/g," ").trim();
+    const meja=turma.match(/^([123])\s*TERMO\s*([A-D])$/i);
+    const mregular=turma.replace(/\s+/g,"").match(/^([123])([A-F])/);
+    if(meja) turma=meja[1]+" Termo "+meja[2].toUpperCase();
+    else if(mregular) turma=mregular[1]+"º"+mregular[2].toUpperCase();
+    else { ignorados++; continue; }
     const sit=iSit>=0?normTxt(rows[r][iSit]).toLowerCase():"ativo";
     const inativo=/baixa|transfer|inativo|deslig|evad|cancel|falec|remanej/.test(sit);
     const rec={nome,turma,ativo:!inativo};
